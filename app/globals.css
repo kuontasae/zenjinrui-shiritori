@@ -1,11 +1,11 @@
 :root {
-  --bg: #f6f4ee;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --muted-surface: #f0ead9;
-  --text: #1d1a14;
-  --muted: #7a7263;
-  --border: #ddd5c2;
-  --accent: #e4572e;
+  --muted-surface: #fafafa;
+  --text: #111111;
+  --muted: #8a8a8a;
+  --border: #e6e6e6;
+  --accent: #111111;
   --accent-text: #ffffff;
   --ok: #1a9e54;
   --err: #d92d20;
@@ -13,13 +13,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171512;
-    --surface: #221f1b;
-    --muted-surface: #2c2822;
-    --text: #f2ede3;
-    --muted: #a79d8a;
-    --border: #403a30;
-    --accent: #f0643a;
+    --bg: #101010;
+    --surface: #101010;
+    --muted-surface: #181818;
+    --text: #f5f5f5;
+    --muted: #8f8f8f;
+    --border: #2b2b2b;
+    --accent: #f5f5f5;
+    --accent-text: #111111;
   }
 }
 
@@ -33,43 +34,42 @@ body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .wrap {
-  max-width: 430px;
+  max-width: 480px;
   margin: 0 auto;
-  padding: 16px 12px 40px;
+  padding: 20px 20px 48px;
 }
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
 }
 
 .header {
-  padding: 14px 16px 10px;
+  padding: 4px 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
 }
 
 .logo {
   font-weight: 800;
   font-size: 17px;
+  letter-spacing: 0.04em;
 }
 
 .count-block {
-  padding: 18px 16px 4px;
+  padding: 28px 0 4px;
   text-align: center;
 }
 
 .count-num {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 900;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .count-unit {
@@ -78,29 +78,29 @@ body {
 }
 
 .head-card {
-  margin: 12px 16px;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--muted-surface);
+  margin: 16px 0 4px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   text-align: center;
 }
 
 .head-word {
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 900;
   letter-spacing: 0.08em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .next-badge {
   display: inline-block;
-  margin-top: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
   background: var(--accent);
   color: var(--accent-text);
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .small {
@@ -109,7 +109,7 @@ body {
 }
 
 .form-block {
-  padding: 4px 16px 0;
+  padding: 16px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -118,11 +118,16 @@ body {
 input[type="text"] {
   padding: 12px;
   font-size: 16px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
   width: 100%;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--muted);
 }
 
 .input-row {
@@ -136,10 +141,10 @@ input[type="text"] {
 }
 
 button.primary {
-  padding: 12px 16px;
+  padding: 12px 18px;
   font-size: 15px;
-  font-weight: 800;
-  border-radius: 12px;
+  font-weight: 700;
+  border-radius: 8px;
   border: none;
   background: var(--accent);
   color: var(--accent-text);
@@ -148,25 +153,26 @@ button.primary {
 }
 
 button.primary:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 button.ghost {
-  padding: 10px;
-  border-radius: 10px;
+  padding: 11px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .msg {
-  min-height: 36px;
+  min-height: 34px;
   font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
-  padding: 2px 16px 0;
+  padding: 6px 0 0;
 }
 
 .msg.ok {
@@ -180,7 +186,7 @@ button.ghost {
 }
 
 .section {
-  padding: 12px 16px 4px;
+  padding: 18px 0 2px;
 }
 
 .section-title {
@@ -192,19 +198,17 @@ button.ghost {
 }
 
 .history-list {
-  margin-top: 8px;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .history-row {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
 }
 
@@ -223,10 +227,10 @@ button.ghost {
 }
 
 .ad-slot {
-  margin: 16px;
+  margin: 22px 0 0;
   padding: 14px;
   border: 1px dashed var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   text-align: center;
   font-size: 11px;
   color: var(--muted);
@@ -235,23 +239,32 @@ button.ghost {
 .footer-links {
   display: flex;
   gap: 8px;
-  padding: 4px 16px 16px;
+  padding: 18px 0 0;
 }
 
 .footer-links a {
   flex: 1;
   text-align: center;
-  padding: 10px;
-  border-radius: 10px;
+  padding: 11px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.text-link {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
   font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
 }
 
 .prose {
-  padding: 8px 20px 24px;
+  padding: 8px 0 24px;
   line-height: 1.9;
   font-size: 14px;
 }
@@ -267,4 +280,52 @@ button.ghost {
   justify-content: center;
   align-items: center;
   padding: 12px 0 20px;
+}
+
+/* 共有シート */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px 16px 0 0;
+  padding: 8px 20px calc(16px + env(safe-area-inset-bottom));
+}
+
+.sheet-row {
+  display: block;
+  width: 100%;
+  padding: 15px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sheet-cancel {
+  display: block;
+  width: 100%;
+  padding: 15px 0 4px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
 }

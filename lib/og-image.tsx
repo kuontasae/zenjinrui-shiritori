@@ -37,7 +37,7 @@ export async function renderOgImage(): Promise<ImageResponse> {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#f6f4ee",
+          backgroundColor: "#ffffff",
           fontFamily,
           padding: "48px",
         }}
@@ -46,7 +46,7 @@ export async function renderOgImage(): Promise<ImageResponse> {
           style={{
             fontSize: 44,
             fontWeight: 900,
-            color: "#1d1a14",
+            color: "#111111",
             letterSpacing: "0.05em",
           }}
         >
@@ -57,12 +57,12 @@ export async function renderOgImage(): Promise<ImageResponse> {
             marginTop: 18,
             fontSize: 34,
             fontWeight: 700,
-            color: "#7a7263",
+            color: "#8a8a8a",
             display: "flex",
           }}
         >
           人類全員でつないで
-          <span style={{ color: "#e4572e", fontWeight: 900 }}>
+          <span style={{ color: "#111111", fontWeight: 900 }}>
             {version.toLocaleString()}回
           </span>
           続いています
@@ -71,7 +71,7 @@ export async function renderOgImage(): Promise<ImageResponse> {
           style={{
             marginTop: 30,
             backgroundColor: "#ffffff",
-            border: "2px solid #ddd5c2",
+            border: "2px solid #e6e6e6",
             borderRadius: 24,
             padding: "26px 56px",
             display: "flex",
@@ -79,14 +79,14 @@ export async function renderOgImage(): Promise<ImageResponse> {
             alignItems: "center",
           }}
         >
-          <div style={{ fontSize: 24, color: "#7a7263", display: "flex" }}>
+          <div style={{ fontSize: 24, color: "#8a8a8a", display: "flex" }}>
             いまの言葉 #{version}
           </div>
           <div
             style={{
               fontSize: 110,
               fontWeight: 900,
-              color: "#1d1a14",
+              color: "#111111",
               letterSpacing: "0.08em",
               lineHeight: 1.2,
             }}
@@ -97,7 +97,7 @@ export async function renderOgImage(): Promise<ImageResponse> {
         <div
           style={{
             marginTop: 28,
-            backgroundColor: "#e4572e",
+            backgroundColor: "#111111",
             color: "#ffffff",
             fontSize: 34,
             fontWeight: 900,

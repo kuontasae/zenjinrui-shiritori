@@ -212,26 +212,23 @@ export default function Home() {
           </div>
         </div>
         <div className={`msg ${msgKind}`}>{msg || "　"}</div>
-        <div style={{ padding: "0 16px" }} className="small">
+        <div className="small">
           入力は「かな」だけ。カタカナは自動でひらがなになります。漢字は使えません
         </div>
 
         {achievementText && (
-          <div>
-            <div
-              className="small"
-              style={{ padding: "8px 16px 0", fontWeight: 700 }}
-            >
-              繋いだことをシェアしよう
-            </div>
-            <ShareButtons text={achievementText} prominent />
+          <div style={{ paddingTop: 4 }}>
+            <ShareButtons
+              text={achievementText}
+              label="繋いだことをシェア"
+              variant="primary"
+            />
           </div>
         )}
 
         <div className="section">
           <div className="section-title">
             <span>あなたの記録</span>
-            <span className="small">アカウント不要・この端末に残ります</span>
           </div>
           {mine.length === 0 ? (
             <div className="small" style={{ marginTop: 8, fontSize: 13 }}>
@@ -261,9 +258,8 @@ export default function Home() {
           </button>
           {showEveryone && (
             <>
-              <div className="section-title" style={{ marginTop: 10 }}>
+              <div className="section-title" style={{ marginTop: 12 }}>
                 <span>みんなの履歴</span>
-                <span className="small">最近のつながり</span>
               </div>
               <div className="history-list">
                 {recent.map((w) => (
@@ -278,22 +274,18 @@ export default function Home() {
           )}
         </div>
 
-        <div className="section">
-          <div className="section-title">
-            <span>このしりとりをシェア</span>
-          </div>
-          <div style={{ marginTop: 8 }}>
-            <ShareButtons text={generalShareText} />
-          </div>
-        </div>
-
         {/* 広告枠はゲーム画面の外（履歴の下）にのみ置く */}
         <div className="ad-slot">広告枠（準備中）</div>
 
         <div className="footer-links">
+          <div style={{ flex: 1 }}>
+            <ShareButtons text={generalShareText} label="共有する" />
+          </div>
           <Link href="/history">全履歴を見る</Link>
-          <Link href="/about">遊び方・ルール</Link>
         </div>
+        <Link href="/about" className="text-link">
+          遊び方・ルール
+        </Link>
       </div>
     </div>
   );

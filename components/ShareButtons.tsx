@@ -4,17 +4,25 @@ import { useEffect, useState } from "react";
 import { getSiteUrl } from "@/lib/site";
 
 interface Props {
-  /** 共有する文章（OGPのタイトルではなく、投稿本文として使う） */
+  /** 共有する文章（投稿本文として使う） */
   text: string;
-  /** 目立つ配置（繋いだ直後）かどうか */
-  prominent?: boolean;
+  /** トリガーボタンのラベル */
+  label?: string;
+  /** トリガーボタンの見た目: primary（黒）か ghost（枠線） */
+  variant?: "primary" | "ghost";
 }
 
 /**
- * 共有ボタン一式: X / LINE / リンクコピー / 端末の共有シート (Web Share API)。
- * 「自分が繋いだ」実績共有と「現在の状態」共有の両方で使う共通コンポーネント。
+ * 共有コンポーネント。
+ * ボタン1つだけを表示し、押すと下からシートが出て
+ * X / LINE / リンクコピー / 端末の共有シート を選べる。
  */
-export default function ShareButtons({ text, prominent = false }: Props) {
+export default function ShareButtons({
+  text,
+  label = "共有する",
+  variant = "ghost",
+}: Props) {
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [canNativeShare, setCanNativeShare] = useState(false);
   const url = getSiteUrl();
@@ -22,6 +30,15 @@ export default function ShareButtons({ text, prominent = false }: Props) {
   useEffect(() => {
     setCanNativeShare(typeof navigator !== "undefined" && !!navigator.share);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open ]);
 
   const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     text
@@ -36,13 +53,17 @@ export default function ShareButtons({ text, prominent = false }: Props) {
     try {
       await navigator.clipboard.writeText(`${text}\n${url}`);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => {
+        setCopied(false);
+        setOpen(false);
+      }, 900);
     } catch {
       // クリップボードが使えない環境では何もしない
     }
   }
 
   async function nativeShare() {
+    setOpen(false);
     try {
       await navigator.share({ title: "全人類しりとり", text, url });
     } catch {
@@ -51,68 +72,52 @@ export default function ShareButtons({ text, prominent = false }: Props) {
   }
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 8,
-        padding: prominent ? "10px 16px 0" : undefined,
-      }}
-    >
-      <a
-        href={xUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          flex: "1 1 40%",
-          textAlign: "center",
-          padding: "10px",
-          borderRadius: 10,
-          background: "#000",
-          color: "#fff",
-          fontWeight: 700,
-          fontSize: 13,
-          textDecoration: "none",
-        }}
-      >
-        Xでシェア
-      </a>
-      <a
-        href={lineUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          flex: "1 1 40%",
-          textAlign: "center",
-          padding: "10px",
-          borderRadius: 10,
-          background: "#06c755",
-          color: "#fff",
-          fontWeight: 700,
-          fontSize: 13,
-          textDecoration: "none",
-        }}
-      >
-        LINEで送る
-      </a>
+    <>
       <button
-        className="ghost"
-        style={{ flex: "1 1 40%" }}
-        onClick={copyLink}
         type="button"
+        className={variant === "primary" ? "primary" : "ghost"}
+        style={{ width: "100%" }}
+        onClick={() => setOpen(true)}
       >
-        {copied ? "コピーしました！" : "リンクをコピー"}
+        {label}
       </button>
-      {canNativeShare && (
-        <button
-          className="ghost"
-          style={{ flex: "1 1 40%" }}
-          onClick={nativeShare}
-          type="button"
-        >
-          その他の共有…
-        </button>
+      {open && (
+        <div className="sheet-overlay" onClick={() => setOpen(false)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <a
+              className="sheet-row"
+              href={xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Xでポスト
+            </a>
+            <a
+              className="sheet-row"
+              href={lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LINEで送る
+            </a>
+            <button type="button" className="sheet-row" onClick={copyLink}>
+              {copied ? "コピーしました" : "リンクをコピー"}
+            </button>
+            {canNativeShare && (
+              <button type="button" className="sheet-row" onClick={nativeShare}>
+                その他の共有…
+              </button>
+            )}
+            <button
+              type="button"
+              className="sheet-cancel"
+              onClick={() => setOpen(false)}
+            >
+              キャンセル
+            </button>
+          </div>
+        </div>
       )}
-    </div>
+    </>
   );
 }
