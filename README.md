@@ -133,7 +133,12 @@ NEXT_PUBLIC_SITE_URL（サイトの公開URL）を設定してください。
 - scripts/build-dictionary.mjs … 辞書生成パイプライン
 - data/ … 生成済み本番辞書（dictionary.csv）、スターター辞書、NGリスト、辞書ソース
 
-## 本番環境の状態（2026-12-03 セットアップ済み）
+## 本番環境
+
+- 公開URL: https://zenjinrui-shiritori.kota12202003.workers.dev （Cloudflare Workers、2026-12-03公開）
+- デプロイ: `npx opennextjs-cloudflare build` のあと `python3 ~/workspace/custom-connectors/custom.cloudflare/bin/run_wrangler.py deploy`（認証は custom.cloudflare コネクタ経由）
+- 注意: Next.js 16.5 の functions-config-manifest 読み込みが Workers で失敗するため、wrangler.jsonc の vars で `NEXT_MINIMAL=1` を設定して回避している。ビルドは `next build --webpack`（package.json の build スクリプト）。
+の状態（2026-12-03 セットアップ済み）
 
 - Supabase プロジェクト `zenjinrui-shiritori`（ref: ccjwxdzmmbiacdvdgngj、東京 ap-northeast-1、無料枠）を作成し、0001_init.sql → seed.sql → 0002_slim_dictionary.sql の順に適用済み。辞書は本番版 3,309,990 語を投入済み（行数突合済み）。
 - 0002 は無料枠の DB 500MB 制限対策。reading の主キー索引（265MB）を hashtextextended のハッシュ索引（71MB）に置き換え、DB 全体を 509MB → 315MB に削減した。辞書の存在チェックは「ハッシュ一致＋文字列一致」で従来と等価。
