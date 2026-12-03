@@ -39,7 +39,7 @@ export default function HistoryPage() {
     <div className="wrap">
       <div className="card">
         <div className="header">
-          <div className="logo">全履歴</div>
+          <div className="logo">履歴</div>
           <Link href="/" style={{ fontSize: 13, fontWeight: 700 }}>
             ← トップへ
           </Link>

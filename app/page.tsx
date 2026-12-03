@@ -13,7 +13,6 @@ interface StateResponse extends ChainState {
 
 export default function Home() {
   const [state, setState] = useState<StateResponse | null>(null);
-  const [recent, setRecent] = useState<WordRecord[]>([]);
   const [mine, setMine] = useState<WordRecord[]>([]);
   const [anonId, setAnonId] = useState("");
   const [name, setName] = useState("");
@@ -22,7 +21,6 @@ export default function Home() {
   const [msg, setMsg] = useState("");
   const [msgKind, setMsgKind] = useState<"ok" | "err" | "">("");
   const [lastConnected, setLastConnected] = useState<WordRecord | null>(null);
-  const [showEveryone, setShowEveryone] = useState(false);
   const stateRef = useRef<StateResponse | null>(null);
   stateRef.current = state;
 
@@ -39,12 +37,8 @@ export default function Home() {
 
   const refresh = useCallback(async () => {
     try {
-      const [s, h] = await Promise.all([
-        fetch("/api/state").then((r) => r.json()),
-        fetch("/api/history?page=1&perPage=5").then((r) => r.json()),
-      ]);
+      const s = await fetch("/api/state").then((r) => r.json());
       setState(s);
-      setRecent(h.items ?? []);
     } catch {
       /* ネットワークエラー時は次回ポーリングで回復 */
     }
@@ -181,19 +175,33 @@ export default function Home() {
         </div>
 
         <div className="form-block">
+          <label className="field-label" htmlFor="name-input">
+            名前（任意）
+          </label>
           <input
+            id="name-input"
+            className="name-input"
             type="text"
-            placeholder="名前（任意）空欄なら「名無しの人類」"
+            placeholder="空欄なら「名無しの人類」"
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={20}
           />
+          <label
+            className="field-label"
+            htmlFor="word-input"
+            style={{ marginTop: 8 }}
+          >
+            つなぐ言葉
+          </label>
           <div className="input-row">
             <input
+              id="word-input"
+              className="word-input"
               type="text"
               placeholder={
                 state
-                  ? `${state.nextKana} から始まる言葉をかなで入力`
+                  ? `${state.nextKana} から始まる言葉`
                   : "言葉をかなで入力"
               }
               value={word}
@@ -203,7 +211,7 @@ export default function Home() {
               }}
             />
             <button
-              className="primary"
+              className="primary big"
               onClick={handleSubmit}
               disabled={sending || !state}
             >
@@ -247,33 +255,6 @@ export default function Home() {
           )}
         </div>
 
-        <div className="section">
-          <button
-            className="ghost"
-            style={{ width: "100%" }}
-            onClick={() => setShowEveryone((v) => !v)}
-            aria-expanded={showEveryone}
-          >
-            {showEveryone ? "みんなの履歴を閉じる" : "みんなの履歴を見る"}
-          </button>
-          {showEveryone && (
-            <>
-              <div className="section-title" style={{ marginTop: 12 }}>
-                <span>みんなの履歴</span>
-              </div>
-              <div className="history-list">
-                {recent.map((w) => (
-                  <div className="history-row" key={w.id}>
-                    <span className="no">#{w.id}</span>
-                    <span className="w">{w.reading}</span>
-                    <span className="by">{w.displayName}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
         {/* 広告枠はゲーム画面の外（履歴の下）にのみ置く */}
         <div className="ad-slot">広告枠（準備中）</div>
 
@@ -281,7 +262,7 @@ export default function Home() {
           <div style={{ flex: 1 }}>
             <ShareButtons text={generalShareText} label="共有する" />
           </div>
-          <Link href="/history">全履歴を見る</Link>
+          <Link href="/history">履歴を見る</Link>
         </div>
         <Link href="/about" className="text-link">
           遊び方・ルール
