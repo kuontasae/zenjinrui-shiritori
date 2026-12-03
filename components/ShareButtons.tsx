@@ -15,7 +15,7 @@ interface Props {
 /**
  * 共有コンポーネント。
  * ボタン1つだけを表示し、押すと下からシートが出て
- * X / LINE / リンクコピー / 端末の共有シート を選べる。
+ * X / リンクコピー / 端末の共有シート を選べる。
  */
 export default function ShareButtons({
   text,
@@ -45,10 +45,6 @@ export default function ShareButtons({
   )}&url=${encodeURIComponent(url)}&hashtags=${encodeURIComponent(
     "全人類しりとり"
   )}`;
-  const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(
-    url
-  )}`;
-
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(`${text}\n${url}`);
@@ -96,15 +92,7 @@ export default function ShareButtons({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Xでポスト
-            </a>
-            <a
-              className="sheet-row"
-              href={lineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LINEで送る
+              Xで送る
             </a>
             <button type="button" className="sheet-row" onClick={copyLink}>
               {copied ? "コピーしました" : "リンクをコピー"}
