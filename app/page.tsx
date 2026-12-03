@@ -272,6 +272,11 @@ export default function Home() {
                   <span className="by">
                     {w.displayName} ・ {formatDateTime(w.createdAt)}
                   </span>
+                  <ShareButtons
+                    text={`全人類しりとり #${w.position}『${w.reading}』を繋ぎました！`}
+                    label="共有"
+                    variant="mini"
+                  />
                 </div>
               ))}
             </div>

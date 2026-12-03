@@ -9,7 +9,7 @@ interface Props {
   /** トリガーボタンのラベル */
   label?: string;
   /** トリガーボタンの見た目: primary（黒）か ghost（枠線） */
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "mini";
 }
 
 /**
@@ -75,8 +75,14 @@ export default function ShareButtons({
     <>
       <button
         type="button"
-        className={variant === "primary" ? "primary" : "ghost"}
-        style={{ width: "100%" }}
+        className={
+          variant === "primary"
+            ? "primary"
+            : variant === "mini"
+              ? "mini-share"
+              : "ghost"
+        }
+        style={variant === "mini" ? undefined : { width: "100%" }}
         onClick={() => setOpen(true)}
       >
         {label}
