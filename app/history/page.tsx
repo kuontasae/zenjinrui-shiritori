@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { WordRecord } from "@/lib/types";
+import { formatDateTime } from "@/lib/format";
 
 const PER_PAGE = 30;
 
@@ -80,7 +81,9 @@ export default function HistoryPage() {
               <div className="history-row" key={w.id}>
                 <span className="no">#{w.position}</span>
                 <span className="w">{w.reading}</span>
-                <span className="by">{w.displayName}</span>
+                <span className="by">
+                  {w.displayName} ・ {formatDateTime(w.createdAt)}
+                </span>
               </div>
             ))}
             {!loading && items.length === 0 && (

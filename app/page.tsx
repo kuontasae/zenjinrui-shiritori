@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ChainState, SubmitResult, WordRecord } from "@/lib/types";
 import { getSupabase } from "@/lib/supabase";
 import { normalizeReading } from "@/lib/kana";
+import { formatDateTime } from "@/lib/format";
 import ShareButtons from "@/components/ShareButtons";
 
 interface StateResponse extends ChainState {
@@ -168,7 +169,11 @@ export default function Home() {
         <div className="head-card">
           <div className="small">
             いまの言葉 #{state?.head?.position ?? "—"}
-            {state?.head ? ` ・ ${state.head.displayName} さんが繋ぎました` : ""}
+            {state?.head
+              ? ` ・ ${state.head.displayName} さんが ${formatDateTime(
+                  state.head.createdAt
+                )} に繋ぎました`
+              : ""}
           </div>
           <div className="head-word">{state?.head?.reading ?? "…"}</div>
           <div className="next-badge">次は「{state?.nextKana ?? "…"}」から</div>
@@ -248,7 +253,9 @@ export default function Home() {
                 <div className="history-row" key={w.id}>
                   <span className="no">#{w.position}</span>
                   <span className="w">{w.reading}</span>
-                  <span className="by">{w.displayName}</span>
+                  <span className="by">
+                    {w.displayName} ・ {formatDateTime(w.createdAt)}
+                  </span>
                 </div>
               ))}
             </div>
