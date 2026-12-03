@@ -12,6 +12,17 @@ interface StateResponse extends ChainState {
   mode: string;
 }
 
+
+/** 先頭の言葉が長いほど文字を小さくして、はみ出しを防ぐ */
+function headFontSize(reading?: string): number {
+  const len = reading ? [...reading].length : 0;
+  if (len <= 6) return 46;
+  if (len <= 10) return 38;
+  if (len <= 15) return 30;
+  if (len <= 20) return 24;
+  return 20;
+}
+
 export default function Home() {
   const [state, setState] = useState<StateResponse | null>(null);
   const [mine, setMine] = useState<WordRecord[]>([]);
@@ -175,7 +186,12 @@ export default function Home() {
                 )} に繋ぎました`
               : ""}
           </div>
-          <div className="head-word">{state?.head?.reading ?? "…"}</div>
+          <div
+            className="head-word"
+            style={{ fontSize: headFontSize(state?.head?.reading) }}
+          >
+            {state?.head?.reading ?? "…"}
+          </div>
           <div className="next-badge">次は「{state?.nextKana ?? "…"}」から</div>
         </div>
 
