@@ -78,7 +78,7 @@ export default function HistoryPage() {
           <div className="history-list">
             {items.map((w) => (
               <div className="history-row" key={w.id}>
-                <span className="no">#{w.id}</span>
+                <span className="no">#{w.position}</span>
                 <span className="w">{w.reading}</span>
                 <span className="by">{w.displayName}</span>
               </div>

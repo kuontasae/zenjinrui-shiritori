@@ -35,6 +35,7 @@ function createStore(): Store {
     displayName: s.displayName,
     anonId: "seed",
     prevWordId: i === 0 ? null : i,
+    position: i + 1,
     createdAt: new Date(Date.now() - (SEED.length - i) * 60000).toISOString(),
   }));
   return { words, rejectedLog: [] };
@@ -188,6 +189,7 @@ export function submitWord(input: {
     displayName,
     anonId: input.anonId,
     prevWordId: head ? head.id : null,
+    position: version + 1,
     createdAt: new Date().toISOString(),
   };
   s.words.push(word);

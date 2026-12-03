@@ -107,7 +107,7 @@ export default function Home() {
       const result: SubmitResult = await res.json();
       if (result.ok) {
         setMsg(
-          `繋げた！ #${result.word.id} に『${result.word.reading}』が記録されました`
+          `繋げた！ #${result.word.position} に『${result.word.reading}』が記録されました`
         );
         setMsgKind("ok");
         setLastConnected(result.word);
@@ -136,7 +136,7 @@ export default function Home() {
 
   // 繋いだ直後の実績シェア文
   const achievementText = lastConnected
-    ? `全人類しりとり #${lastConnected.id}『${lastConnected.reading}』を繋ぎました！`
+    ? `全人類しりとり #${lastConnected.position}『${lastConnected.reading}』を繋ぎました！`
     : null;
   // 現在の状態のシェア文（いつでも使える一般シェア用）
   const generalShareText = state?.head
@@ -167,7 +167,7 @@ export default function Home() {
 
         <div className="head-card">
           <div className="small">
-            いまの言葉 #{state?.head?.id ?? "—"}
+            いまの言葉 #{state?.head?.position ?? "—"}
             {state?.head ? ` ・ ${state.head.displayName} さんが繋ぎました` : ""}
           </div>
           <div className="head-word">{state?.head?.reading ?? "…"}</div>
@@ -246,7 +246,7 @@ export default function Home() {
             <div className="history-list">
               {mine.slice(0, 5).map((w) => (
                 <div className="history-row" key={w.id}>
-                  <span className="no">#{w.id}</span>
+                  <span className="no">#{w.position}</span>
                   <span className="w">{w.reading}</span>
                   <span className="by">{w.displayName}</span>
                 </div>

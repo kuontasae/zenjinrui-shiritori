@@ -15,6 +15,7 @@ function rowToWord(r: Record<string, unknown>): WordRecord {
     displayName: String(r.display_name),
     anonId: String(r.anon_id),
     prevWordId: r.prev_word_id == null ? null : Number(r.prev_word_id),
+    position: Number(r.position ?? r.id),
     createdAt: String(r.created_at),
   };
 }

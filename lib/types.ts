@@ -4,6 +4,7 @@ export interface WordRecord {
   displayName: string;
   anonId: string;
   prevWordId: number | null;
+  position: number; // チェーンの何番目か（表示用 #N）
   createdAt: string;
 }
 
