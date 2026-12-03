@@ -79,7 +79,7 @@ export default function ShareButtons({
           variant === "primary"
             ? "primary"
             : variant === "mini"
-              ? "mini-share"
+              ? "mini-act"
               : "ghost"
         }
         style={variant === "mini" ? undefined : { width: "100%" }}

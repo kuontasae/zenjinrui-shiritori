@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   },
 };
 
+// 静的アセットとして配信されるとHTMLがエッジに長期キャッシュされ、
+// デプロイしても古いページが配信され続けるため、常に動的レンダリングにする
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
