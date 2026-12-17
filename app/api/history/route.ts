@@ -9,6 +9,10 @@ export async function GET(request: Request) {
     Math.max(1, Number(url.searchParams.get("perPage") ?? "30") || 30)
   );
   const q = url.searchParams.get("q") ?? undefined;
-  const result = await fetchHistory(page, perPage, q);
-  return Response.json(result);
+  try {
+    const result = await fetchHistory(page, perPage, q);
+    return Response.json(result);
+  } catch {
+    return Response.json({ error: "db_unavailable" }, { status: 503 });
+  }
 }

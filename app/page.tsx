@@ -33,6 +33,7 @@ export default function Home() {
   const [msg, setMsg] = useState("");
   const [msgKind, setMsgKind] = useState<"ok" | "err" | "">("");
   const [lastConnected, setLastConnected] = useState<WordRecord | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const stateRef = useRef<StateResponse | null>(null);
   stateRef.current = state;
 
@@ -49,12 +50,23 @@ export default function Home() {
 
   const refresh = useCallback(async () => {
     try {
-      const s = await fetch("/api/state").then((r) => r.json());
+      const r = await fetch("/api/state");
+      if (!r.ok) throw new Error("state fetch failed");
+      const s = await r.json();
       setState(s);
+      setLoadError(false);
     } catch {
-      /* ネットワークエラー時は次回ポーリングで回復 */
+      // DB障害時は「0回」の空チェーンに見せず、接続エラーとして表示する
+      setLoadError(true);
     }
   }, []);
+
+  // 接続エラー中は5秒ごとに再試行する（復旧したら自動で表示に戻る）
+  useEffect(() => {
+    if (!loadError) return;
+    const t = setInterval(refresh, 5000);
+    return () => clearInterval(t);
+  }, [loadError, refresh]);
 
   const refreshMine = useCallback(async (id: string) => {
     if (!id) return;
@@ -162,6 +174,17 @@ export default function Home() {
           <div className="logo">全人類しりとり</div>
         </div>
 
+        {loadError && !state ? (
+          <div className="count-block">
+            <div style={{ fontSize: 15, fontWeight: 700 }}>
+              チェーンに接続できませんでした
+            </div>
+            <div className="small" style={{ marginTop: 6 }}>
+              チェーン自体は消えていません。少し待つと自動で再接続します
+            </div>
+          </div>
+        ) : (
+          <>
         <div className="count-block">
           <div style={{ fontSize: 12, color: "var(--muted)" }}>
             人類全員でつないで
@@ -194,6 +217,8 @@ export default function Home() {
           </div>
           <div className="next-badge">次は「{state?.nextKana ?? "…"}」から</div>
         </div>
+          </>
+        )}
 
         <div className="form-block">
           <label className="field-label" htmlFor="name-input">

@@ -23,14 +23,21 @@ function rowToWord(r: Record<string, unknown>): WordRecord {
 export async function fetchState(): Promise<ChainState & { mode: string }> {
   const sb = getSupabase();
   if (!sb) return { ...demo.getState(), mode };
-  const { data: st } = await sb.from("chain_state").select("*").eq("id", 1).single();
+  const { data: st, error: stError } = await sb
+    .from("chain_state")
+    .select("*")
+    .eq("id", 1)
+    .single();
+  // DBに接続できない時に「空のチェーン（0回）」に見せない。エラーとして扱う
+  if (stError) throw new Error(`chain_state query failed: ${stError.message}`);
   let head: WordRecord | null = null;
   if (st?.current_word_id) {
-    const { data: w } = await sb
+    const { data: w, error: wError } = await sb
       .from("words")
       .select("*")
       .eq("id", st.current_word_id)
       .single();
+    if (wError) throw new Error(`words query failed: ${wError.message}`);
     if (w) head = rowToWord(w);
   }
   return {
@@ -50,7 +57,8 @@ export async function fetchHistory(page: number, perPage: number, q?: string) {
     .order("id", { ascending: false })
     .range((page - 1) * perPage, page * perPage - 1);
   if (q) query = query.ilike("reading", `%${q}%`);
-  const { data, count } = await query;
+  const { data, count, error } = await query;
+  if (error) throw new Error(`history query failed: ${error.message}`);
   return {
     items: (data ?? []).map(rowToWord),
     total: count ?? 0,
@@ -62,11 +70,12 @@ export async function fetchHistory(page: number, perPage: number, q?: string) {
 export async function fetchMine(anonId: string) {
   const sb = getSupabase();
   if (!sb) return demo.getMine(anonId);
-  const { data } = await sb
+  const { data, error } = await sb
     .from("words")
     .select("*")
     .eq("anon_id", anonId)
     .order("id", { ascending: false });
+  if (error) throw new Error(`mine query failed: ${error.message}`);
   return (data ?? []).map(rowToWord);
 }
 
@@ -88,7 +97,7 @@ export async function submit(input: {
     return {
       ok: false,
       code: "NOT_IN_DICT",
-      message: `サーバーエラーが発生しました: ${error.message}`,
+      message: "サーバーに接続できませんでした。少し待ってからもう一度試してね",
     };
   }
   return data as SubmitResult;
